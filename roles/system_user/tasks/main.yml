@@ -12,6 +12,6 @@
     password: '*'
     shell: '/usr/sbin/nologin'
     home: "{{ system_user__home | d('/nonexistent', true) }}"
-    createhome: '{{ system_user__home | bool }}'
+    createhome: '{{ system_user__home is defined and system_user__home | length > 0 }}'
     system: yes
     skeleton: no
